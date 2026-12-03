@@ -1,0 +1,31 @@
+{
+  "name": "webdev3-assignment4",
+  "version": "1.0.0",
+  "description": "Secure Connect and Communication Platform built with Node.js, Express, JWT, bcrypt, dotenv, Socket.IO, and MongoDB",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "jwt",
+    "bcrypt",
+    "dotenv",
+    "socket.io",
+    "mongodb",
+    "rbac",
+    "eventemitter"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^7.9.1",
+    "socket.io": "^4.8.4"
+  }
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Connect & Communication Platform</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot" id="socketStatusDot"></span>
+      <h1>Secure Connect Platform</h1>
+      <span class="badge" id="dbBadge">DB: checking...</span>
+    </div>
+    <div class="user-bar" id="userBar">
+      <span id="currentUserLabel">Not authenticated</span>
+      <button id="logoutBtn" class="btn btn-danger hidden">Logout</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Auth Section -->
+    <section class="card" id="authCard">
+      <div class="tabs">
+        <button class="tab active" data-auth-tab="login">Login</button>
+        <button class="tab" data-auth-tab="signup">Sign Up</button>
+      </div>
+
+      <form id="loginForm" class="stack">
+        <label>Email or Username
+          <input type="text" id="loginIdentifier" placeholder="alice@example.com or alice" required />
+        </label>
+        <label>Password
+          <input type="password" id="loginPassword" placeholder="********" required />
+        </label>
+        <button type="submit" class="btn btn-primary">Login &amp; Connect Socket</button>
+      </form>
+
+      <form id="signupForm" class="stack hidden">
+        <label>Username
+          <input type="text" id="signupUsername" placeholder="alice" required />
+        </label>
+        <label>Email
+          <input type="email" id="signupEmail" placeholder="alice@example.com" required />
+        </label>
+        <label>Password (min 8 chars)
+          <input type="password" id="signupPassword" placeholder="StrongPass123" required />
+        </label>
+        <div class="row">
+          <label>Role
+            <select id="signupRole">
+              <option value="user">user</option>
+              <option value="moderator">moderator</option>
+              <option value="admin">admin</option>
+            </select>
+          </label>
+          <label>Invite Code (for admin/moderator)
+            <input type="text" id="signupInviteCode" placeholder="Optional" />
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary">Create Account</button>
+      </form>
+
+      <div id="authMessage" class="feedback"></div>
+    </section>
+
+    <!-- Authenticated Workspace -->
+    <section id="workspace" class="workspace hidden">
+      <!-- Secure Notes API Panel -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Secure Notes</h2>
+          <input type="search" id="noteSearch" placeholder="Search notes..." />
+        </div>
+        <form id="noteForm" class="stack">
+          <input type="hidden" id="editingNoteId" />
+          <input type="text" id="noteTitle" placeholder="Note title" required />
+          <textarea id="noteContent" rows="3" placeholder="Write private note content..." required></textarea>
+          <div class="row">
+            <input type="text" id="noteTags" placeholder="Tags (comma-separated)" />
+            <button type="submit" class="btn btn-primary" id="saveNoteBtn">Add Note</button>
+            <button type="button" class="btn hidden" id="cancelEditBtn">Cancel</button>
+          </div>
+        </form>
+        <div id="notesList" class="list"></div>
+      </div>
+
+      <!-- Socket.IO Real-Time Chat Panel -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Real-Time Chat (Socket.IO)</h2>
+          <div class="row-tight">
+            <select id="roomSelect">
+              <option value="general">#general</option>
+              <option value="engineering">#engineering</option>
+              <option value="announcements">#announcements</option>
+            </select>
+            <input type="text" id="customRoomInput" placeholder="Join custom room..." />
+            <button type="button" id="joinRoomBtn" class="btn">Join</button>
+          </div>
+        </div>
+        <div class="chat-grid">
+          <aside class="online-panel">
+            <h3>Online Users</h3>
+            <ul id="onlineUsersList"></ul>
+          </aside>
+          <div class="chat-box">
+            <div id="chatMessages" class="chat-messages"></div>
+            <div id="typingIndicator" class="typing"></div>
+            <form id="chatForm" class="row">
+              <input type="text" id="chatInput" placeholder="Type a message..." required />
+              <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- EventEmitter Notifications & RBAC Admin Panel -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Event Stream &amp; RBAC Controls</h2>
+          <button type="button" id="refreshAdminBtn" class="btn">Load RBAC Data</button>
+        </div>
+        <div class="split-2">
+          <div>
+            <h3>Real-Time EventEmitter Feed</h3>
+            <div id="eventFeed" class="feed"></div>
+          </div>
+          <div>
+            <h3>Admin / Moderator Panel</h3>
+            <div id="adminOutput" class="feed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
